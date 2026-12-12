@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 
 /**
- * Build script for Letta Agent SDK
+ * Build script for Bokstav Agent SDK
  * Bundles TypeScript source and generates declarations
  */
 
@@ -16,7 +16,7 @@ const __dirname = dirname(__filename);
 const pkg = JSON.parse(readFileSync(join(__dirname, "package.json"), "utf-8"));
 const version = pkg.version;
 
-console.log(`📦 Building Letta Agent SDK v${version}...`);
+console.log(`📦 Building Bokstav Agent SDK v${version}...`);
 
 const sharedBuildOptions = {
   outdir: "./dist",
@@ -24,7 +24,7 @@ const sharedBuildOptions = {
   minify: false,
   sourcemap: "external" as const,
   banner:
-    "// Generated bundle. Canonical modules are published under src/ and maintained in the letta-agent-sdk repository.",
+    "// Generated bundle. Canonical modules are published under src/ and maintained in the bokstav-agent-sdk repository.",
 };
 
 // Keep the package root Node-focused for local process execution.

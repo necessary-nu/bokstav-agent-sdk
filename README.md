@@ -1,6 +1,18 @@
-# Letta Agent SDK
+# Bokstav Agent SDK
 
-[![npm](https://img.shields.io/npm/v/@letta-ai/letta-agent-sdk.svg?style=flat-square)](https://www.npmjs.com/package/@letta-ai/letta-agent-sdk) [![Discord](https://img.shields.io/badge/discord-join-blue?style=flat-square&logo=discord)](https://discord.gg/letta)
+Fork of [Letta Agent SDK](https://github.com/letta-ai/letta-agent-sdk) v0.8.91
+(`169824ca1ccbaeaf708e210043a15c344fd93460`), paired with
+`@necessary/bokstav-code >=0.34.98 <0.35.0`.
+
+The fork packages are not published yet: the registry install below is for a
+future release. See [local development](./LOCAL_DEVELOPMENT.md) to validate
+against a built local Bokstav CLI today.
+
+`LettaAgentClient` and public type names remain compatible. `LETTA_*`, `~/.letta`,
+protocol fields, and the upstream `@letta-ai/letta-client` API dependency are
+intentionally retained. Linked Letta documentation describes the upstream API,
+not fork distribution or support. Upstream license and attribution are preserved.
+
 
 The SDK for [stateful agents](https://docs.letta.com/concepts/stateful-agents): create an agent once, then resume it from anywhere. Each agent has its own identity and long-term memory, and keeps both across conversations, models, and the computers it runs on.
 
@@ -9,11 +21,11 @@ Read the [documentation](https://docs.letta.com/agent-sdk) for guides and the fu
 ## Quick start
 
 ```bash
-npm install @letta-ai/letta-agent-sdk
+npm install @necessary/bokstav-agent-sdk
 ```
 
 ```typescript
-import { LettaAgentClient } from "@letta-ai/letta-agent-sdk";
+import { LettaAgentClient } from "@necessary/bokstav-agent-sdk";
 
 const client = new LettaAgentClient({ backend: "cloud" });
 
@@ -143,7 +155,7 @@ const lookupCustomer: AnyAgentTool = {
 
 Call `registerTools()` once per tool set; each call can bind its own tool
 implementations to its own conversations. It requires the `local` or `remote`
-backend, and `allowedTools` or `toolset` require a Letta Code release that
+backend, and `allowedTools` or `toolset` require a Bokstav Code release that
 advertises runtime tool policies.
 
 A session opened with `resumeSession()` on a registered conversation uses the
@@ -171,7 +183,7 @@ One interface, three backends:
 
 \* *"this machine" refers to the machine that the SDK code itself is running on*
 
-Browser, Expo, and React Native applications import from `@letta-ai/letta-agent-sdk/client`, which does not require Node and supports the cloud and remote backends. See [Deployment](https://docs.letta.com/agent-sdk/deployment).
+Browser, Expo, and React Native applications import from `@necessary/bokstav-agent-sdk/client`, which does not require Node and supports the cloud and remote backends. See [Deployment](https://docs.letta.com/agent-sdk/deployment).
 
 ## Examples
 

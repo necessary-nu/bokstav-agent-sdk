@@ -1,4 +1,4 @@
-import type { ListModelsResponseMessage } from "@letta-ai/letta-code/app-server-protocol";
+import type { ListModelsResponseMessage } from "@necessary/bokstav-code/app-server-protocol";
 import type { ListModelsResult } from "./types.js";
 
 export function normalizeAppServerModels(

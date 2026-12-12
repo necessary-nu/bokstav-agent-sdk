@@ -143,7 +143,7 @@ Use `client.createSession(agentId)` when each campaign needs a separate message 
 
 ## Understand where tools run
 
-`createExampleClient({ backend: "local" })` starts an SDK-owned Letta Code app-server on this machine. Its built-in `Read` and `Write` tools also run on this machine.
+`createExampleClient({ backend: "local" })` starts an SDK-owned Bokstav Code app-server on this machine. Its built-in `Read` and `Write` tools also run on this machine.
 
 The session allows only those two client-side tools. `chat()` sends one user message, then reads `session.stream()`. It prints assistant fragments as they arrive and prints a label when the agent calls a tool.
 

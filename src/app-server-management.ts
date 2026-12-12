@@ -3,7 +3,7 @@ import {
   type AppServerClient,
   type AppServerRawResponse,
   type AppServerSocketConstructor,
-} from "@letta-ai/letta-code/app-server-client";
+} from "@necessary/bokstav-code/app-server-client";
 import type {
   AgentDeleteResponseMessage,
   AgentListResponseMessage,
@@ -16,7 +16,7 @@ import type {
   ConversationRetrieveResponseMessage,
   ConversationUpdateResponseMessage,
   ListModelsResponseMessage,
-} from "@letta-ai/letta-code/app-server-protocol";
+} from "@necessary/bokstav-code/app-server-protocol";
 import type {
   AgentListParams,
   AgentUpdateParams,

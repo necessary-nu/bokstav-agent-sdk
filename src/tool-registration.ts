@@ -2,8 +2,8 @@ import {
   createAppServerClient,
   type AppServerClient,
   type AppServerSocketConstructor,
-} from "@letta-ai/letta-code/app-server-client";
-import type { ConversationRetrieveResponseMessage } from "@letta-ai/letta-code/app-server-protocol";
+} from "@necessary/bokstav-code/app-server-client";
+import type { ConversationRetrieveResponseMessage } from "@necessary/bokstav-code/app-server-protocol";
 import type { AppServerSessionOptions } from "./app-server-session.js";
 import { createExternalToolCallHandler, externalToolGroups, registerExternalToolCallHandler } from "./external-tools.js";
 import { applyUniqueRequestIds } from "./request-ids.js";
@@ -145,7 +145,7 @@ export class ToolRegistry {
     const connection = await this.connect();
     if (!connection.toolPolicy && (options.allowedTools || options.toolset)) {
       throw new Error(
-        "registerTools() allowedTools and toolset require a Letta Code app server that supports runtime tool policies. Upgrade @letta-ai/letta-code.",
+        "registerTools() allowedTools and toolset require a Bokstav Code app server that supports runtime tool policies. Upgrade @necessary/bokstav-code.",
       );
     }
     const runtimes = await Promise.all(

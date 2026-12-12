@@ -28,7 +28,7 @@ function extractBidirectionalModeSegment(source: string): string {
 
 describe("headless skills reminder contract", () => {
   const require = createRequire(import.meta.url);
-  const cliPath = require.resolve("@letta-ai/letta-code");
+  const cliPath = require.resolve("@necessary/bokstav-code");
   const cliSource = readFileSync(cliPath, "utf-8");
 
   test("if bidirectional mode injects skills reminders, it must gate reinjection", () => {
@@ -61,7 +61,7 @@ describe("headless skills reminder contract", () => {
       version?: string;
     };
 
-    expect(pkg.name).toBe("@letta-ai/letta-code");
+    expect(pkg.name).toBe("@necessary/bokstav-code");
     expect(typeof pkg.version).toBe("string");
     expect((pkg.version ?? "").length).toBeGreaterThan(0);
   });

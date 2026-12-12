@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 
 /**
- * Letta Agent SDK tour
+ * Bokstav Agent SDK tour
  * 
  * Run one focused example at a time to see how agents, conversations, tools,
  * permissions, and memory fit together. This is a learning aid, not a test

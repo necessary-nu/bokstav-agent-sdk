@@ -160,12 +160,12 @@ type OneShotSession = LettaCodeSession & {
 };
 
 /**
- * Top-level Letta Agent SDK client.
+ * Top-level Bokstav Agent SDK client.
  *
- * `backend` selects how the SDK reaches or runs the Letta Code harness.
- * `local` spawns an SDK-owned Letta Code app-server and speaks the websocket
+ * `backend` selects how the SDK reaches or runs the Bokstav Code harness.
+ * `local` spawns an SDK-owned Bokstav Code app-server and speaks the websocket
  * protocol.
- * `remote` connects to a user-managed Letta Code app-server websocket endpoint.
+ * `remote` connects to a user-managed Bokstav Code app-server websocket endpoint.
  * `cloud` uses agents hosted on Letta Cloud, with an explicit remote
  * environment or SDK-managed sandbox. With `registerComputer`, the SDK also
  * starts a local app-server that registers this machine as that computer.
@@ -192,7 +192,7 @@ export class LettaAgentClientBase implements AsyncDisposable {
     const backend = options.backend ?? "local";
     if (!isLettaCodeBackend(backend)) {
       throw new Error(
-        `Invalid Letta Code backend '${String(backend)}'. Valid values: local, remote, cloud.`,
+        `Invalid Bokstav Code backend '${String(backend)}'. Valid values: local, remote, cloud.`,
       );
     }
 
@@ -272,7 +272,7 @@ export class LettaAgentClientBase implements AsyncDisposable {
   }
 
   /**
-   * Create a new Letta Code agent with a default conversation.
+   * Create a new Bokstav Code agent with a default conversation.
    *
    * Environment/device selection is intentionally not part of the agent payload;
    * it belongs to the client/session execution context.
@@ -708,7 +708,7 @@ export class LettaAgentClientBase implements AsyncDisposable {
 
   protected localBackendUnavailableError(): Error {
     return new Error(
-      'The portable "@letta-ai/letta-agent-sdk/client" entry point supports backend: "remote" and backend: "cloud" only. Import from "@letta-ai/letta-agent-sdk" for local execution.',
+      'The portable "@necessary/bokstav-agent-sdk/client" entry point supports backend: "remote" and backend: "cloud" only. Import from "@necessary/bokstav-agent-sdk" for local execution.',
     );
   }
 

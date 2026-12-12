@@ -3,7 +3,7 @@ import {
   connectMcpServer,
   type McpServerConfig as LettaMcpServerConfig,
   type McpToolDefinition,
-} from "@letta-ai/letta-code/mcp-client";
+} from "@necessary/bokstav-code/mcp-client";
 import type {
   ConnectMcpServersOptions,
   McpToolBridge,
@@ -21,7 +21,7 @@ const EMPTY_BRIDGE: McpToolBridge = {
 };
 
 const CLIENT_INFO = {
-  name: "@letta-ai/letta-agent-sdk",
+  name: "@necessary/bokstav-agent-sdk",
   version: "1",
 };
 
@@ -41,7 +41,7 @@ type ConnectionResult =
     };
 
 /**
- * Connect session-scoped MCP servers through Letta Code's transport-neutral
+ * Connect session-scoped MCP servers through Bokstav Code's transport-neutral
  * client and expose their tools through the external-tool protocol. A broken
  * server is reported but cannot prevent healthy servers from loading.
  */

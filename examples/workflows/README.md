@@ -1,6 +1,6 @@
 # Dynamic Workflows
 
-Script-orchestrated multi-agent workflows built on the Letta Agent SDK, following the shape of [Claude Code dynamic workflows](https://code.claude.com/docs/en/workflows): the script holds the loop, the branching, and the intermediate results; agents do the reading, editing, and command-running.
+Script-orchestrated multi-agent workflows built on the Bokstav Agent SDK, following the shape of [Claude Code dynamic workflows](https://code.claude.com/docs/en/workflows): the script holds the loop, the branching, and the intermediate results; agents do the reading, editing, and command-running.
 
 `runtime.ts` provides the primitives:
 

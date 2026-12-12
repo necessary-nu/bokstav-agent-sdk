@@ -4,7 +4,7 @@ import type { AgentCreateParams } from "@letta-ai/letta-client/resources/agents/
 import {
   createAppServerClient,
   type AppServerClient,
-} from "@letta-ai/letta-code/app-server-client";
+} from "@necessary/bokstav-code/app-server-client";
 import { createAgentBody } from "./agent-creation.js";
 import {
   resolveSkillItems,
@@ -72,7 +72,7 @@ const DEFAULT_SANDBOX_READY_POLL_INTERVAL_MS = 1_000;
 const DEFAULT_REPOSITORY_ATTACH_TIMEOUT_MS = 10_000;
 const DEFAULT_REPOSITORY_ATTACH_POLL_INTERVAL_MS = 250;
 const INITIAL_CLOUD_TRANSPORT_ATTEMPTS = 2;
-const SDK_AGENT_ORIGIN = "@letta-ai/letta-agent-sdk";
+const SDK_AGENT_ORIGIN = "@necessary/bokstav-agent-sdk";
 
 type CloudRuntimeStartResponse = ProtocolMessage & {
   type: "runtime_start_response";
@@ -707,7 +707,7 @@ export class CloudEnvironmentSession extends RemoteClientSessionCore {
     const command: Record<string, unknown> = {
       client_info: {
         name: SDK_AGENT_ORIGIN,
-        title: "Letta Agent SDK",
+        title: "Bokstav Agent SDK",
       },
       conversation_id: runtime.conversation_id,
       recover_approvals: false,

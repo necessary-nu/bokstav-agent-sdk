@@ -1,4 +1,4 @@
-# Letta Agent SDK contributor map
+# Bokstav Agent SDK contributor map
 
 ## Canonical source
 
@@ -77,11 +77,11 @@ chain applied to every message will merge unrelated rows.
 
 ## Cloud API ownership
 
-- `@letta-ai/letta-code` owns the agent harness, app-server protocol, runtime
+- `@necessary/bokstav-code` owns the agent harness, app-server protocol, runtime
   lifecycle, and tool execution boundary.
 - `@letta-ai/letta-client` owns Letta API HTTP contracts, authentication,
   headers, retries, pagination, and API errors. Declare it as a direct
-  dependency when importing it; do not rely on Letta Code's transitive copy.
+  dependency when importing it; do not rely on Bokstav Code's transitive copy.
 - Before adding a Cloud REST call, inspect the installed generated client. Use
   the generated resource method when it covers the endpoint.
 - When an endpoint is not generated yet, use the shared Letta client's typed

@@ -339,7 +339,7 @@ describe("client.registerTools", () => {
     const dir = mkdtempSync(join(tmpdir(), "sdk-register-computer-"));
     const spawned = join(dir, "spawned.json");
     const cli = join(dir, "fake-letta.js");
-    // Stands in for Letta Code: records how it was started, then reports the
+    // Stands in for Bokstav Code: records how it was started, then reports the
     // listen URL the way `letta server --listen` does once it is ready.
     writeFileSync(cli, `require("node:fs").writeFileSync(${JSON.stringify(spawned)}, JSON.stringify({
   argv: process.argv.slice(2), apiKey: process.env.LETTA_API_KEY,

@@ -9,7 +9,7 @@ export type PortableLettaAgentClientOptions =
   | LettaCodeCloudClientOptions;
 
 /**
- * Portable Letta Agent SDK client for browsers and React Native.
+ * Portable Bokstav Agent SDK client for browsers and React Native.
  *
  * This entry point intentionally excludes local process execution. Use the
  * package root from Node.js when `backend: "local"` is required.
@@ -22,7 +22,7 @@ export class LettaAgentClient extends LettaAgentClientBase {
     }
     if (options.backend === "cloud" && options.registerComputer !== undefined) {
       throw new Error(
-        'registerComputer starts a local Letta Code app-server. Import from "@letta-ai/letta-agent-sdk" in Node.js to use it.',
+        'registerComputer starts a local Bokstav Code app-server. Import from "@necessary/bokstav-agent-sdk" in Node.js to use it.',
       );
     }
   }

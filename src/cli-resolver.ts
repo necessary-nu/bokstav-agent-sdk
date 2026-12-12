@@ -8,10 +8,10 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 /**
- * Resolve the Letta Code CLI entrypoint used by SDK-owned transports.
+ * Resolve the Bokstav Code CLI entrypoint used by SDK-owned transports.
  *
  * Resolution order intentionally matches the historical subprocess transport:
- * explicit LETTA_CLI_PATH first, then the installed @letta-ai/letta-code package,
+ * explicit LETTA_CLI_PATH first, then the installed @necessary/bokstav-code package,
  * then local development fallbacks.
  */
 export function findLettaCli(): string {
@@ -21,17 +21,17 @@ export function findLettaCli(): string {
   }
 
   try {
-    return require.resolve("@letta-ai/letta-code");
+    return require.resolve("@necessary/bokstav-code");
   } catch {
     // Fall through to local development paths.
   }
 
   const localPaths = [
-    join(__dirname, "..", "node_modules", "@letta-ai", "letta-code", "letta.js"),
-    join(__dirname, "../../@letta-ai/letta-code/letta.js"),
-    join(__dirname, "../../../letta-code-prod/letta.js"),
-    join(__dirname, "../../../letta-code/letta.js"),
-    join(__dirname, "..", "..", "letta-code", "letta.js"),
+    join(__dirname, "..", "node_modules", "@necessary", "bokstav-code", "letta.js"),
+    join(__dirname, "../../@necessary/bokstav-code/letta.js"),
+    join(__dirname, "../../../bokstav-code-prod/letta.js"),
+    join(__dirname, "../../../bokstav-code/letta.js"),
+    join(__dirname, "..", "..", "bokstav-code", "letta.js"),
   ];
 
   for (const path of localPaths) {
@@ -41,6 +41,6 @@ export function findLettaCli(): string {
   }
 
   throw new Error(
-    "Could not find Letta Code CLI. Set LETTA_CLI_PATH environment variable or install @letta-ai/letta-code.",
+    "Could not find Bokstav Code CLI. Set LETTA_CLI_PATH environment variable or install @necessary/bokstav-code.",
   );
 }

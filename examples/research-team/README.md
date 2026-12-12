@@ -89,7 +89,7 @@ bun teleport-example.ts
 The underlying SDK operation is an ordinary resume:
 
 ```typescript
-import { LettaAgentClient } from '@letta-ai/letta-agent-sdk';
+import { LettaAgentClient } from '@necessary/bokstav-agent-sdk';
 
 await using client = new LettaAgentClient({ backend: 'local' });
 await using researcher = client.resumeSession('agent-xxx', {

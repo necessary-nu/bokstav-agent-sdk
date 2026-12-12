@@ -2,7 +2,7 @@
 
 These examples show one path from a local agent to persistent and multi-agent applications. Start with the SDK tour, then choose an application that matches the concept you need.
 
-Run `bun install` from the repository root before you start. The examples import `../src/index.js` so that they run against this checkout. In your application, import from `@letta-ai/letta-agent-sdk`.
+Run `bun install` from the repository root before you start. The examples import `../src/index.js` so that they run against this checkout. In your application, import from `@necessary/bokstav-agent-sdk`.
 
 ## Learning path
 
@@ -21,7 +21,7 @@ The other application demos apply the same session pattern to bug fixing, file o
 
 ## Choose a backend
 
-Most examples pin `backend: "local"`. The SDK starts and owns a local Letta Code app-server for those sessions.
+Most examples pin `backend: "local"`. The SDK starts and owns a local Bokstav Code app-server for those sessions.
 
 The custom-tools example pins `backend: "cloud"`. Set `LETTA_API_KEY` before you run it:
 

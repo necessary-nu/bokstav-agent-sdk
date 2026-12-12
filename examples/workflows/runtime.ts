@@ -1,7 +1,7 @@
 /**
  * Dynamic workflow runtime
  *
- * A small orchestration layer over the Letta Agent SDK that mirrors the
+ * A small orchestration layer over the Bokstav Agent SDK that mirrors the
  * Claude Code dynamic-workflow contract (https://code.claude.com/docs/en/workflows):
  *
  * - agent(task, opts)          spawn one worker agent, resolve to its result

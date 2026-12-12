@@ -32,7 +32,7 @@ export async function connectMcpServers(
   }
   if (!connector) {
     throw new Error(
-      "MCP servers require the Node package entry '@letta-ai/letta-agent-sdk'; they are not available from '@letta-ai/letta-agent-sdk/client'.",
+      "MCP servers require the Node package entry '@necessary/bokstav-agent-sdk'; they are not available from '@necessary/bokstav-agent-sdk/client'.",
     );
   }
   return connector(servers, options);

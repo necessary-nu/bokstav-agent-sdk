@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { fileURLToPath } from "node:url";
-import { resolveAppServerChannelUrl } from "@letta-ai/letta-code/app-server-client";
+import { resolveAppServerChannelUrl } from "@necessary/bokstav-code/app-server-client";
 import * as sdk from "../index.js";
 import { LettaAgentClient } from "../index.js";
 import type { SessionDeviceStatus } from "../index.js";

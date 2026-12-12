@@ -2,7 +2,7 @@ import type {
   AppServerSocketConstructor,
   AppServerSocketLike,
   AppServerSocketOptions,
-} from "@letta-ai/letta-code/app-server-client";
+} from "@necessary/bokstav-code/app-server-client";
 import type { ProtocolMessage, RuntimeScope } from "./remote-session-protocol.js";
 import type {
   LettaCodeSocketConstructor,

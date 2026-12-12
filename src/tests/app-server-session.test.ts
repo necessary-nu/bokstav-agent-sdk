@@ -3,7 +3,7 @@ import {
   buildCreateAgentRequest,
   buildSystemPrompt,
   LETTA_CODE_AGENT_TYPE,
-} from "@letta-ai/letta-code/agent-presets";
+} from "@necessary/bokstav-code/agent-presets";
 import { createAgentBody } from "../agent-creation.js";
 import { createExternalToolCallHandler } from "../external-tools.js";
 import type { AnyAgentTool } from "../types.js";
@@ -11,7 +11,7 @@ import type { AnyAgentTool } from "../types.js";
 describe("createAgentBody", () => {
   test("builds a generic harness agent when personality is omitted", async () => {
     const body = await createAgentBody({ model: "openai/gpt-5.2" });
-    // Letta Code owns the compaction default (letta/auto before 0.34.45, the
+    // Bokstav Code owns the compaction default (letta/auto before 0.34.45, the
     // agent's own model since), so assert the SDK passes it through.
     const { compaction_settings } = await buildCreateAgentRequest({
       model: "openai/gpt-5.2",

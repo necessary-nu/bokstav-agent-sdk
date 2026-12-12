@@ -5,7 +5,7 @@
  * Protocol types are defined locally to avoid relying on broken package subpath exports.
  */
 
-import type { PersonalityId } from "@letta-ai/letta-code/agent-presets";
+import type { PersonalityId } from "@necessary/bokstav-code/agent-presets";
 import type {
   DevicePermissionMode,
   DiffHunk,
@@ -13,7 +13,7 @@ import type {
   DiffPreview,
   ListModelsResponseModelEntry,
   PermissionSuggestion,
-} from "@letta-ai/letta-code/app-server-protocol";
+} from "@necessary/bokstav-code/app-server-protocol";
 import type { Message as LettaMessage } from "@letta-ai/letta-client/resources/agents/messages";
 import type { CreateBlock } from "@letta-ai/letta-client/resources/blocks/blocks";
 import type { LettaCodeCloudSandboxOptions } from "./cloud-sandbox.js";
@@ -24,7 +24,7 @@ export type {
   LettaCodeCloudSandboxOptions,
 } from "./cloud-sandbox.js";
 
-/** Letta Code personality preset used to seed a new agent. */
+/** Bokstav Code personality preset used to seed a new agent. */
 export type LettaCodePersonalityId = PersonalityId;
 
 export interface LettaCodeSocketLike {
@@ -177,9 +177,9 @@ export interface EffectiveDreamingSettings {
  */
 export type SystemPromptPreset =
   | "default" // Alias for letta-claude
-  | "letta-claude" // Full Letta Code prompt (Claude-optimized)
-  | "letta-codex" // Full Letta Code prompt (Codex-optimized)
-  | "letta-gemini" // Full Letta Code prompt (Gemini-optimized)
+  | "letta-claude" // Full Bokstav Code prompt (Claude-optimized)
+  | "letta-codex" // Full Bokstav Code prompt (Codex-optimized)
+  | "letta-gemini" // Full Bokstav Code prompt (Gemini-optimized)
   | "claude" // Basic Claude (no skills/memory instructions)
   | "codex" // Basic Codex
   | "gemini"; // Basic Gemini
@@ -344,9 +344,9 @@ export type McpServers = Record<string, McpServerConfig>;
 // ═══════════════════════════════════════════════════════════════
 
 /**
- * How the SDK reaches or runs the Letta Code harness.
+ * How the SDK reaches or runs the Bokstav Code harness.
  *
- * - local: spawn/manage a local Letta Code app-server over loopback websockets.
+ * - local: spawn/manage a local Bokstav Code app-server over loopback websockets.
  * - remote: connect to a user-managed app-server over websockets.
  * - cloud: use agents hosted on Letta Cloud, with an explicit remote
  *   environment or SDK-managed sandbox.
@@ -363,7 +363,7 @@ export interface LettaCodeLocalAppServerOptions {
    */
   url?: string;
   /**
-   * Which Letta Code backend the spawned app-server runs against:
+   * Which Bokstav Code backend the spawned app-server runs against:
    * - "local": the in-process experimental backend (agents stored on this
    *   machine, `agent-local-*` ids). The default.
    * - "api": Letta Cloud (real `agent-*` ids, cloud-side models such as
@@ -375,7 +375,7 @@ export interface LettaCodeLocalAppServerOptions {
   WebSocket?: LettaCodeSocketConstructor;
   /** Timeout for websocket protocol requests; for a turn, how long it may go without stream activity. */
   requestTimeoutMs?: number;
-  /** Whether agents created through this app-server are added to Letta Code's global pinned-agent list. */
+  /** Whether agents created through this app-server are added to Bokstav Code's global pinned-agent list. */
   pinGlobalAgent?: boolean;
   /** Local app-server listen URL when the SDK spawns it. Defaults to ws://127.0.0.1:0. */
   listen?: string;
@@ -399,7 +399,7 @@ export interface LettaCodeRemoteClientOptions {
   WebSocket?: LettaCodeSocketConstructor;
   /** Timeout for websocket protocol requests; for a turn, how long it may go without stream activity. */
   requestTimeoutMs?: number;
-  /** Whether agents created through this app-server are added to Letta Code's global pinned-agent list. */
+  /** Whether agents created through this app-server are added to Bokstav Code's global pinned-agent list. */
   pinGlobalAgent?: boolean;
 }
 
@@ -435,7 +435,7 @@ export interface LettaCodeCloudClientOptions {
   sandbox?: LettaCodeCloudSandboxOptions;
   /**
    * Register this machine as a computer with this name and run the client's
-   * sessions on it. The SDK starts a Letta Code app-server here, so tools from
+   * sessions on it. The SDK starts a Bokstav Code app-server here, so tools from
    * `client.registerTools()` run in this process, including on turns Letta
    * Cloud delivers to this computer. Node.js only; excludes `computer`/`sandbox`.
    */
@@ -685,7 +685,7 @@ export interface CreateSessionOptions {
   /**
    * Session-scoped MCP servers keyed by server name. Stdio processes and
    * remote HTTP/SSE connections run in the Node SDK process and are exposed
-   * through Letta Code's external-tool protocol.
+   * through Bokstav Code's external-tool protocol.
    */
   mcpServers?: McpServers;
 
@@ -885,7 +885,7 @@ export interface SessionDeviceStatus {
  */
 export interface CreateAgentOptions {
   /**
-   * Optional Letta Code personality preset. Presets are explicit: when this is
+   * Optional Bokstav Code personality preset. Presets are explicit: when this is
    * omitted, createAgent() does not add personality-derived identity, name, or
    * description fields.
    */

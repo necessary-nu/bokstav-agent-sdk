@@ -1,4 +1,4 @@
-import type { AppServerClient, AppServerExternalToolCallHandler } from "@letta-ai/letta-code/app-server-client";
+import type { AppServerClient, AppServerExternalToolCallHandler } from "@necessary/bokstav-code/app-server-client";
 import type { RuntimeScope } from "./remote-session-protocol.js";
 import type { AgentToolCallContext, AnyAgentTool } from "./types.js";
 

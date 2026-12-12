@@ -30,7 +30,7 @@ The example runs two turns: one for each tool. Each turn logs the tool call, too
 ## Defining your own tools
 
 ```typescript
-import { LettaAgentClient, type AnyAgentTool } from "@letta-ai/letta-agent-sdk";
+import { LettaAgentClient, type AnyAgentTool } from "@necessary/bokstav-agent-sdk";
 
 const myTool: AnyAgentTool = {
   name: "my_tool",

@@ -26,7 +26,7 @@ stored by Letta Cloud, while the App Server executes on your machine.
 ## Minimal query
 
 ```typescript
-import { LettaAgentClient } from "@letta-ai/letta-agent-sdk";
+import { LettaAgentClient } from "@necessary/bokstav-agent-sdk";
 
 await using client = new LettaAgentClient({
   backend: "local",

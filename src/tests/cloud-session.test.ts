@@ -1,6 +1,6 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import type { Message } from "@letta-ai/letta-client/resources/agents/messages";
-import { buildCreateAgentRequest } from "@letta-ai/letta-code/agent-presets";
+import { buildCreateAgentRequest } from "@necessary/bokstav-code/agent-presets";
 import {
   CloudManagedSandboxExpiredError,
   LettaAgentClient,
@@ -2672,7 +2672,7 @@ describe("CloudEnvironmentSession", () => {
     );
   });
 
-  test("uses the Letta Code default model for Cloud createAgent", async () => {
+  test("uses the Bokstav Code default model for Cloud createAgent", async () => {
     resetFakeCloud();
     const requests: RecordedRequest[] = [];
     const client = new LettaAgentClient({
@@ -2684,8 +2684,8 @@ describe("CloudEnvironmentSession", () => {
     });
 
     await expect(client.createAgent()).resolves.toBe("agent-created");
-    // The SDK forwards Letta Code's default rather than choosing its own, so
-    // compare against what Letta Code builds with no model selected.
+    // The SDK forwards Bokstav Code's default rather than choosing its own, so
+    // compare against what Bokstav Code builds with no model selected.
     const { model: lettaCodeDefaultModel } = await buildCreateAgentRequest({});
     expect(lettaCodeDefaultModel).toEqual(expect.any(String));
     expect(requests[0]?.body).toMatchObject({ model: lettaCodeDefaultModel });

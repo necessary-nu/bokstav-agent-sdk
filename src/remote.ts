@@ -76,7 +76,7 @@ function ensureOnline(
 }
 
 /**
- * Resolve explicit Letta Code environments through the generated Letta client.
+ * Resolve explicit Bokstav Code environments through the generated Letta client.
  */
 export class RemoteEnvironmentClient {
   constructor(

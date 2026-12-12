@@ -1,4 +1,4 @@
-name: Letta Code
+name: Bokstav Code
 
 on:
   issues:
@@ -12,6 +12,7 @@ on:
 
 jobs:
   letta:
+    if: vars.BOKSTAV_ENABLE_LETTA_ACTION == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write

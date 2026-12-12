@@ -6,7 +6,7 @@ import {
   createMemoryConfinementLauncher,
   type MemoryConfinementLauncherInput,
   type MemoryConfinementLauncherResult,
-} from "@letta-ai/letta-code/memory-confinement";
+} from "@necessary/bokstav-code/memory-confinement";
 import { findLettaCli } from "./cli-resolver.js";
 
 export interface LocalAppServerHandle {
@@ -72,8 +72,8 @@ function withDefaultMemoryDirectory(
   if (!options.agentId) return scopedEnv;
 
   const homeDir = targetHomeDirectory(env);
-  // Mirrors Letta Code's getScopedMemoryFilesystemRoot contract. The SDK pins
-  // an exact Letta Code version so the launch policy and layout move together.
+  // Mirrors Bokstav Code's getScopedMemoryFilesystemRoot contract. The SDK pins
+  // an exact Bokstav Code version so the launch policy and layout move together.
   const memoryDir =
     options.backend === "api"
       ? join(homeDir, ".letta", "agents", options.agentId, "memory")
@@ -178,7 +178,7 @@ function terminateProcess(child: ChildProcess): void {
 }
 
 /**
- * Spawn an SDK-owned Letta Code app-server on an ephemeral loopback port.
+ * Spawn an SDK-owned Bokstav Code app-server on an ephemeral loopback port.
  */
 export function startLocalAppServer(
   options: StartLocalAppServerOptions = {},
@@ -240,7 +240,7 @@ export function startLocalAppServer(
       if (settled) return;
       fail(
         new Error(
-          `Local Letta Code app-server exited before listening (code=${code ?? "null"}, signal=${signal ?? "null"}).${
+          `Local Bokstav Code app-server exited before listening (code=${code ?? "null"}, signal=${signal ?? "null"}).${
             output ? ` Output:\n${output.trim()}` : ""
           }`,
         ),
@@ -250,7 +250,7 @@ export function startLocalAppServer(
     const timeout = setTimeout(() => {
       fail(
         new Error(
-          `Timed out waiting for local Letta Code app-server to start.${
+          `Timed out waiting for local Bokstav Code app-server to start.${
             output ? ` Output:\n${output.trim()}` : ""
           }`,
         ),

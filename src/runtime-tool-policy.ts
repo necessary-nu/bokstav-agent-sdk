@@ -1,10 +1,10 @@
-import type { AppServerClient } from "@letta-ai/letta-code/app-server-client";
+import type { AppServerClient } from "@necessary/bokstav-code/app-server-client";
 import type { AnyAgentTool, ClientToolsetConfig } from "./types.js";
 
 /**
  * A connection's tool selection for every turn on a conversation, including
  * turns the runtime starts itself (task notifications, cron prompts, wakes).
- * Mirrors Letta Code's `RuntimeToolPolicy` wire shape on `runtime_start` and
+ * Mirrors Bokstav Code's `RuntimeToolPolicy` wire shape on `runtime_start` and
  * `runtime_external_tools_update`; listeners without the capability ignore it.
  */
 export type RuntimeToolPolicy = {

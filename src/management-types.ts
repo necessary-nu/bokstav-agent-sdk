@@ -19,10 +19,10 @@ import type {
   SendMessage,
 } from "./types.js";
 
-/** Agent state returned by either the Cloud API or Letta Code app-server. */
+/** Agent state returned by either the Cloud API or Bokstav Code app-server. */
 export type LettaAgent = AgentState;
 
-/** Conversation state returned by either the Cloud API or Letta Code app-server. */
+/** Conversation state returned by either the Cloud API or Bokstav Code app-server. */
 export type LettaConversation = Conversation;
 
 /** Raw Letta API message returned from conversation history. */

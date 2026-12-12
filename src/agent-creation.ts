@@ -2,7 +2,7 @@ import {
   buildCreateAgentRequest,
   type CreateAgentMemoryBlock,
   type CreateAgentRequest,
-} from "@letta-ai/letta-code/agent-presets";
+} from "@necessary/bokstav-code/agent-presets";
 import {
   resolveSkillItems,
   skillsHaveSupportFiles,
@@ -48,7 +48,7 @@ function assertCreateAgentOptionsSupported(options: CreateAgentOptions): void {
   }
 }
 
-/** Translate SDK convenience options into the canonical Letta Code request. */
+/** Translate SDK convenience options into the canonical Bokstav Code request. */
 export async function createAgentBody(
   options: CreateAgentOptions,
   resolvedSkills?: AgentSkill[],

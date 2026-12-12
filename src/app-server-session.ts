@@ -2,14 +2,14 @@ import {
   createAppServerClient,
   type AppServerClient,
   type AppServerSocketConstructor,
-} from "@letta-ai/letta-code/app-server-client";
+} from "@necessary/bokstav-code/app-server-client";
 import type {
   ConversationMessagesListResponseMessage,
   ConversationRetrieveResponseMessage,
   ListModelsResponseMessage,
   RuntimeStartResponseMessage,
   UpdateModelResponseMessage,
-} from "@letta-ai/letta-code/app-server-protocol";
+} from "@necessary/bokstav-code/app-server-protocol";
 import { createAgentBody } from "./agent-creation.js";
 import { normalizeAppServerModels } from "./app-server-models.js";
 import { STRUCTURED_OUTPUT_TOOL } from "./structured-output-session.js";
@@ -80,7 +80,7 @@ type UpdateModelPayload = {
 };
 
 type RuntimeStartCommand = Parameters<AppServerClient["runtimeStart"]>[0];
-// Letta Code 0.33.6 publishes this wire key. Keep the compatibility spelling
+// Bokstav Code 0.33.6 publishes this wire key. Keep the compatibility spelling
 // at the protocol boundary while the SDK uses ordinary conversation naming.
 const LOCAL_CONVERSATION_CAPABILITY = "agent_free_conversations";
 
@@ -696,7 +696,7 @@ export class AppServerSession extends RemoteClientSessionCore {
           capabilities[LOCAL_CONVERSATION_CAPABILITY] !== true
         ) {
           throw new Error(
-            `Local query() requires a Letta Code app-server with local conversation support (connected version: ${info.letta_code_version}). Upgrade @letta-ai/letta-code.`,
+            `Local query() requires a Bokstav Code app-server with local conversation support (connected version: ${info.letta_code_version}). Upgrade @necessary/bokstav-code.`,
           );
         }
       }
@@ -805,8 +805,8 @@ export class AppServerSession extends RemoteClientSessionCore {
     const options = this.mode.options;
     const command: Record<string, unknown> = {
       client_info: {
-        name: "@letta-ai/letta-agent-sdk",
-        title: "Letta Agent SDK",
+        name: "@necessary/bokstav-agent-sdk",
+        title: "Bokstav Agent SDK",
       },
       recover_approvals: false,
       force_device_status: true,

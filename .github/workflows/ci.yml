@@ -8,6 +8,8 @@ on:
 
 jobs:
   check:
+    # Enable only after both fork packages and a canonical lockfile exist.
+    if: vars.BOKSTAV_REGISTRY_READY == 'true'
     name: Lint & Type Check
     runs-on: ubuntu-latest
     permissions:
@@ -51,7 +53,7 @@ jobs:
       - name: Build
         run: bun run build
 
-      - name: Verify Letta Code peer install
+      - name: Verify Bokstav Code peer install
         shell: bash
         run: |
           set -euo pipefail
@@ -66,8 +68,8 @@ jobs:
           {
             "private": true,
             "dependencies": {
-              "@letta-ai/letta-agent-sdk": "file:$tarball",
-              "@letta-ai/letta-code": "$(node -p 'require("./package.json").devDependencies["@letta-ai/letta-code"]')"
+              "@necessary/bokstav-agent-sdk": "file:$tarball",
+              "@necessary/bokstav-code": "$(node -p 'require("./package.json").devDependencies["@necessary/bokstav-code"]')"
             }
           }
           JSON
@@ -77,36 +79,36 @@ jobs:
           const fs = require("node:fs");
           const path = require("node:path");
           const root = process.env.CONSUMER;
-          const cli = path.join(root, "node_modules/@letta-ai/letta-code/package.json");
+          const cli = path.join(root, "node_modules/@necessary/bokstav-code/package.json");
           const nested = path.join(
             root,
-            "node_modules/@letta-ai/letta-agent-sdk/node_modules/@letta-ai/letta-code/package.json",
+            "node_modules/@necessary/bokstav-agent-sdk/node_modules/@necessary/bokstav-code/package.json",
           );
           if (!fs.existsSync(cli)) {
-            throw new Error("Letta Code peer was not installed at the consumer root");
+            throw new Error("Bokstav Code peer was not installed at the consumer root");
           }
           if (fs.existsSync(nested)) {
-            throw new Error("Agent SDK reintroduced a nested Letta Code dependency");
+            throw new Error("Agent SDK reintroduced a nested Bokstav Code dependency");
           }
           NODE
 
       - name: SDK smoke test
         # Only run with API key on push or same-repo PRs
-        if: ${{ github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) }}
+        if: ${{ vars.BOKSTAV_LIVE_TESTS == 'true' && (github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)) }}
         env:
           LETTA_API_KEY: ${{ secrets.LETTA_API_KEY }}
         run: bun examples/sdk-tour.ts basic
 
       - name: SDK full test
         # Only run with API key on push or same-repo PRs
-        if: ${{ github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) }}
+        if: ${{ vars.BOKSTAV_LIVE_TESTS == 'true' && (github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)) }}
         env:
           LETTA_API_KEY: ${{ secrets.LETTA_API_KEY }}
         run: bun examples/sdk-tour.ts all
 
       - name: Session model scope integration test
         # Only run with API key on push or same-repo PRs
-        if: ${{ github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) }}
+        if: ${{ vars.BOKSTAV_LIVE_TESTS == 'true' && (github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)) }}
         env:
           LETTA_API_KEY: ${{ secrets.LETTA_API_KEY }}
           LETTA_LIVE_INTEGRATION: "1"
@@ -114,7 +116,7 @@ jobs:
 
       - name: Query conversation resume integration test
         # Only run with API key on push or same-repo PRs
-        if: ${{ github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) }}
+        if: ${{ vars.BOKSTAV_LIVE_TESTS == 'true' && (github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)) }}
         env:
           LETTA_API_KEY: ${{ secrets.LETTA_API_KEY }}
           LETTA_LIVE_INTEGRATION: "1"
@@ -122,14 +124,14 @@ jobs:
 
       - name: Cloud transport disconnect integration test
         # Only run with API key on push or same-repo PRs
-        if: ${{ github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) }}
+        if: ${{ vars.BOKSTAV_LIVE_TESTS == 'true' && (github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)) }}
         env:
           LETTA_API_KEY: ${{ secrets.LETTA_API_KEY }}
           LETTA_LIVE_INTEGRATION: "1"
         run: bun test src/tests/cloud-transport.live.integration.test.ts
 
       - name: Shared local App Server integration test
-        if: ${{ github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) }}
+        if: ${{ vars.BOKSTAV_LIVE_TESTS == 'true' && (github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)) }}
         env:
           LETTA_API_KEY: ${{ secrets.LETTA_API_KEY }}
           LETTA_LIVE_INTEGRATION: "1"

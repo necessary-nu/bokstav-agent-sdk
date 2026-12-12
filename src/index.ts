@@ -1,11 +1,11 @@
 /**
- * Letta Agent SDK
+ * Bokstav Agent SDK
  *
- * Programmatic control of Letta Code CLI with persistent agent memory.
+ * Programmatic control of Bokstav Code CLI with persistent agent memory.
  *
  * @example
  * ```typescript
- * import { LettaAgentClient, createAgent, createSession, resumeSession } from '@letta-ai/letta-agent-sdk';
+ * import { LettaAgentClient, createAgent, createSession, resumeSession } from '@necessary/bokstav-agent-sdk';
  *
  * const client = new LettaAgentClient({ backend: 'local' });
  * const agentId = await client.createAgent();
