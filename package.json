@@ -36,7 +36,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/necessary/bokstav-agent-sdk"
+    "url": "https://github.com/necessary-nu/bokstav-agent-sdk"
   },
   "dependencies": {
     "@letta-ai/letta-client": "^1.12.1",
