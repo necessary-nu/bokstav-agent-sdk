@@ -121,6 +121,7 @@ export function buildLocalAppServerProcess(
   confineMemory: MemoryConfinementLauncher = createMemoryConfinementLauncher,
 ): LocalAppServerProcess {
   const env = { ...process.env, ...(options.env ?? {}) };
+  if (process.versions.bun) env.BUN_BE_BUN = "1";
   if (!options.env?.LETTA_CONFIG_DIR?.trim()) {
     // Keep SDK settings and device identity stable without inheriting a
     // standalone server's config. Hash names so they cannot escape this root.
